@@ -1,122 +1,68 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { CampusProvider, useCampus } from '@/src/lib/store';
+import { PublicLayout } from '@/src/components/layout/PublicLayout';
+import { AdminLayout } from '@/src/components/layout/AdminLayout';
+import { ToastContainer } from '@/src/components/ui/ToastContainer';
+import { HomePage } from '@/src/pages/HomePage';
+import { AboutPage } from '@/src/pages/AboutPage';
+import { ContactPage } from '@/src/pages/ContactPage';
+import { LeaveApplicationPage } from '@/src/pages/LeaveApplicationPage';
+import { DashboardPage } from '@/src/pages/DashboardPage';
+import { FacultyDashboardPage } from '@/src/pages/FacultyDashboardPage';
+import { StudentDashboardPage } from '@/src/pages/StudentDashboardPage';
+import { StudentsPage } from '@/src/pages/StudentsPage';
+import { FacultyPage } from '@/src/pages/FacultyPage';
+import { LeaveManagementPage } from '@/src/pages/LeaveManagementPage';
+import { LeaveHistoryPage } from '@/src/pages/LeaveHistoryPage';
+import { DepartmentsPage } from '@/src/pages/DepartmentsPage';
+import { ReportsPage } from '@/src/pages/ReportsPage';
+import { ClassAdvisorPage } from '@/src/pages/ClassAdvisorPage';
+import { ClassAdvisorAssignmentPage } from '@/src/pages/ClassAdvisorAssignmentPage';
+import { StaffLeavePage } from '@/src/pages/StaffLeavePage';
+import { HodDashboardPage } from '@/src/pages/HodDashboardPage';
+import { PrincipalDashboardPage } from '@/src/pages/PrincipalDashboardPage';
 
-function App() {
-  const [count, setCount] = useState(0)
+function AppRouter() {
+  const { route } = useCampus();
+
+  const isPublicRoute = route === '/' || route === '/about' || route === '/contact' || route === '/apply';
+
+  if (isPublicRoute) {
+    return (
+      <PublicLayout>
+        {route === '/' && <HomePage />}
+        {route === '/about' && <AboutPage />}
+        {route === '/contact' && <ContactPage />}
+        {route === '/apply' && <LeaveApplicationPage />}
+      </PublicLayout>
+    );
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <AdminLayout>
+      {route === '/dashboard' && <DashboardPage />}
+      {route === '/faculty-dashboard' && <FacultyDashboardPage initialView="overview" />}
+      {route === '/faculty-requests' && <FacultyDashboardPage initialView="requests" />}
+      {route === '/class-advisor' && <ClassAdvisorPage />}
+      {route === '/advisor-assignments' && <ClassAdvisorAssignmentPage />}
+      {route === '/hod-dashboard' && <HodDashboardPage />}
+      {route === '/principal-dashboard' && <PrincipalDashboardPage />}
+      {route === '/staff-leaves' && <StaffLeavePage />}
+      {route === '/student-dashboard' && <StudentDashboardPage />}
+      {route === '/students' && <StudentsPage />}
+      {route === '/faculty' && <FacultyPage />}
+      {route === '/leaves' && <LeaveManagementPage />}
+      {route === '/history' && <LeaveHistoryPage />}
+      {route === '/departments' && <DepartmentsPage />}
+      {route === '/reports' && <ReportsPage />}
+    </AdminLayout>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <CampusProvider>
+      <AppRouter />
+      <ToastContainer />
+    </CampusProvider>
+  );
+}
